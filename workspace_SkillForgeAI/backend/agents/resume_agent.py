@@ -6,7 +6,10 @@ from typing import Any, Dict, List, Optional
 import structlog
 
 import fitz  # PyMuPDF
-import pdfplumber
+try:
+    import pdfplumber
+except ImportError:
+    pdfplumber = None
 
 from agents.base import BaseAgent
 from schemas.agent import AgentType, ResumeExtractionResult
@@ -121,6 +124,8 @@ class ResumeAnalysisAgent(BaseAgent):
             return ""
 
     def _extract_with_pdfplumber(self, pdf_bytes: bytes) -> str:
+        if pdfplumber is None:
+            return ""
         try:
             parts = []
             with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
