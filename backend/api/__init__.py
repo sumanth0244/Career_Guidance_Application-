@@ -1,0 +1,12 @@
+"""API routes package."""
+from api.auth import router as auth_router
+from api.profile import router as profile_router
+from api.conversation import router as conversation_router
+from api.agent_status import router as agent_status_router
+
+__all__ = [
+    "auth_router",
+    "profile_router",
+    "conversation_router",
+    "agent_status_router",
+]
