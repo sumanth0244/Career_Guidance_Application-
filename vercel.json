@@ -1,7 +1,10 @@
 {
   "services": {
     "frontend": {
-      "root": "workspace_SkillForgeAI/frontend"
+      "root": "workspace_SkillForgeAI/frontend",
+      "rewrites": [
+        { "source": "/((?!assets/|.*\\..*).*)", "destination": "/index.html" }
+      ]
     },
     "backend": {
       "root": "workspace_SkillForgeAI/backend",
