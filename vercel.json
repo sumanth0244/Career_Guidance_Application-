@@ -1,0 +1,15 @@
+{
+  "services": {
+    "frontend": {
+      "root": "workspace_SkillForgeAI/frontend"
+    },
+    "backend": {
+      "root": "workspace_SkillForgeAI/backend",
+      "entrypoint": "app/main.py:app"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

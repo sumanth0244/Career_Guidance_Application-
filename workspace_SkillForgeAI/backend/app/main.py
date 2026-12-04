@@ -52,11 +52,13 @@ from api import auth_router, profile_router, conversation_router, agent_status_r
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
-    MONITOR.start()
+    if not os.environ.get("VERCEL"):
+        MONITOR.start()
     try:
         yield
     finally:
-        MONITOR.stop()
+        if not os.environ.get("VERCEL"):
+            MONITOR.stop()
 
 
 app = FastAPI(

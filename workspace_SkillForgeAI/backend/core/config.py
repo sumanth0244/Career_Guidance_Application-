@@ -1,4 +1,5 @@
 """Application configuration settings."""
+import os
 from functools import lru_cache
 from typing import List, Optional
 from pydantic_settings import BaseSettings
@@ -15,7 +16,11 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
 
     # Database
-    DATABASE_URL: str = "sqlite:///./student_intelligence.db"
+    DATABASE_URL: str = (
+        "sqlite:////tmp/student_intelligence.db"
+        if os.environ.get("VERCEL")
+        else "sqlite:///./student_intelligence.db"
+    )
 
     # API Keys
     GEMINI_API_KEY: Optional[str] = None

@@ -56,7 +56,12 @@ MAX_EVENTS = 120
 USER_AGENT = "SkillForge-AI-ProgressAgent/1.0 (+https://skillforge.ai)"
 
 ROOT = Path(__file__).resolve().parents[2]
-STORE_PATH = Path(os.getenv("PROGRESS_STORE", str(ROOT / "data" / "progress_store.json")))
+STORE_PATH = Path(
+    os.getenv(
+        "PROGRESS_STORE",
+        "/tmp/progress_store.json" if os.getenv("VERCEL") else str(ROOT / "data" / "progress_store.json"),
+    )
+)
 
 # Keyword -> canonical skill id. Used to read evidence out of repo names,
 # topics and descriptions in addition to the primary language.
