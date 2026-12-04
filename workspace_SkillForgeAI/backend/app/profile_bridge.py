@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from models.profile import StudentProfile, ProfileSource, ProfileField, SourceType
 from models.games import SkillGameProgress
+from models.assessment import DomainTestAttempt, AiAssessmentReport
 from app.knowledge import SKILLS, resolve_skill
 from app.engine import resolve_role
 
@@ -134,6 +135,36 @@ def student_profile_to_skillforge_input(
                 }
                 mapped_skills.append(entry)
                 by_sid[sf_sid] = entry
+
+        # Incorporate verified Caliber Domain Test attempts (independent assessment evidence)
+        domain_attempts = db.query(DomainTestAttempt).filter(
+            DomainTestAttempt.student_id == profile.student_id,
+        ).all()
+        for att in domain_attempts:
+            for sb in (att.skill_breakdown_json or []):
+                if not isinstance(sb, dict):
+                    continue
+                sname = sb.get("skillName") or sb.get("skillId") or ""
+                sf_sid = resolve_skill(sname)
+                if not sf_sid:
+                    continue
+                pt = sb.get("placedTier") or "l1"
+                target_lvl = "advanced" if pt in ("l3", "l4") else ("intermediate" if pt == "l2" else "beginner")
+                if target_lvl == "beginner":
+                    continue
+                if sf_sid in by_sid:
+                    if rank.get(by_sid[sf_sid]["level"], 1) < rank[target_lvl]:
+                        by_sid[sf_sid]["level"] = target_lvl
+                        by_sid[sf_sid]["evidence"] = "caliber-assessment"
+                else:
+                    entry = {
+                        "id": sf_sid,
+                        "name": SKILLS[sf_sid]["name"],
+                        "level": target_lvl,
+                        "evidence": "caliber-assessment",
+                    }
+                    mapped_skills.append(entry)
+                    by_sid[sf_sid] = entry
 
     # Determine target role from overrides or career_preferences.preferred_roles
     target_role = overrides.get("role") or ""

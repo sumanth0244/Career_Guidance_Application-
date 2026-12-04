@@ -46,7 +46,7 @@ from .knowledge import ROLES, SKILLS
 from .progress import MONITOR, STORE, parse_github, parse_linkedin
 from .developer_agent import router as developer_router
 from core.database import init_db
-from api import auth_router, profile_router, conversation_router, agent_status_router, resume_router, games_router
+from api import auth_router, profile_router, conversation_router, agent_status_router, resume_router, games_router, assessment_router
 
 
 @asynccontextmanager
@@ -72,6 +72,7 @@ app.include_router(conversation_router, prefix="/api")
 app.include_router(agent_status_router, prefix="/api")
 app.include_router(resume_router, prefix="/api")
 app.include_router(games_router, prefix="/api")
+app.include_router(assessment_router, prefix="/api")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

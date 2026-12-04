@@ -104,26 +104,22 @@ export const disconnectLinkedIn = () =>
   req('/api/developer/linkedin/disconnect', { method: 'POST', body: JSON.stringify({}) })
 export const getLinkedInConnectUrl = () => `${BASE}/api/developer/linkedin/connect`
 
-/* ---- Student Intelligence Auth ---- */
-export const authRegister = (data) =>
-  req('/api/auth/register', { method: 'POST', body: JSON.stringify(data) })
-
-export async function authLogin(email, password) {
-  const body = new URLSearchParams({ username: email, password })
-  const res = await fetch(BASE + '/api/auth/login', {
+/* ---- Student Intelligence Email OTP Auth ---- */
+export const authRequestOtp = (email, purpose = 'login', fullName = '') =>
+  req('/api/auth/otp/request', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body,
+    body: JSON.stringify({
+      email,
+      purpose,
+      full_name: purpose === 'register' ? fullName : undefined,
+    }),
   })
-  if (!res.ok) {
-    let detail = `${res.status} ${res.statusText}`
-    try {
-      const data = await res.json()
-      detail = data.detail || detail
-    } catch (_) {}
-    throw new Error(detail)
-  }
-  const tokens = await res.json()
+
+export async function authVerifyOtp(email, otp, purpose = 'login') {
+  const tokens = await req('/api/auth/otp/verify', {
+    method: 'POST',
+    body: JSON.stringify({ email, otp, purpose }),
+  })
   setAuthTokens(tokens.access_token, tokens.refresh_token)
   return tokens
 }
@@ -245,6 +241,37 @@ export const migrateLocalNightgridProgress = (payload) =>
     method: 'POST',
     body: JSON.stringify(payload),
   })
+
+/* ---- Caliber Domain Assessment & AI Adaptive Agent ---- */
+export const getAssessmentDomains = () => req('/api/assessment/domains')
+
+export const startDomainAssessment = (domainId, config) =>
+  req(`/api/assessment/domains/${domainId}/start`, {
+    method: 'POST',
+    body: JSON.stringify(config),
+  })
+
+export const submitDomainAssessment = (domainId, payload) =>
+  req(`/api/assessment/domains/${domainId}/submit`, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+
+export const getDomainAssessmentHistory = () => req('/api/assessment/domains/history')
+
+export const runAiInterviewStep = (payload) =>
+  req('/api/assessment/agent/interview', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+
+export const analyzeTechnicalWork = (payload) =>
+  req('/api/assessment/agent/analyze', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+
+export const getAiAssessmentHistory = () => req('/api/assessment/agent/history')
 
 export async function downloadResumeFile(versionId, format = 'pdf', fallbackName = 'resume') {
   const token = getAuthToken()

@@ -24,6 +24,7 @@ import OnboardingQuestions from './views/OnboardingQuestions.jsx'
 import ProfileReview from './views/ProfileReview.jsx'
 import ResumeBuilder from './views/ResumeBuilder.jsx'
 import SkillGames from './views/SkillGames.jsx'
+import SkillAssessment from './views/SkillAssessment.jsx'
 import AuthModal from './views/AuthModal.jsx'
 
 const EMPTY = {
@@ -58,6 +59,9 @@ const PATH_TO_VIEW = {
   '/dashboard': 'results',
   '/resumes': 'resume_builder',
   '/games': 'skill_games',
+  '/assessment': 'skill_assessment',
+  '/assessment/domains': 'skill_assessment_domains',
+  '/assessment/agent': 'skill_assessment_agent',
   '/progress': 'progress',
   '/developer': 'developer',
 }
@@ -75,6 +79,9 @@ const VIEW_TO_PATH = {
   results: '/dashboard',
   resume_builder: '/resumes',
   skill_games: '/games',
+  skill_assessment: '/assessment',
+  skill_assessment_domains: '/assessment/domains',
+  skill_assessment_agent: '/assessment/agent',
   progress: '/progress',
   developer: '/developer',
 }
@@ -99,6 +106,8 @@ export default function App() {
   const [error, setError] = React.useState('')
   const [toast, setToast] = React.useState('')
   const [scrolled, setScrolled] = React.useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
+  const [exploreMenuOpen, setExploreMenuOpen] = React.useState(false)
   const abortRef = React.useRef(null)
 
   const [student, setStudent] = React.useState(() => {
@@ -409,69 +418,253 @@ export default function App() {
     }
   }
 
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+        setExploreMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  const openDashboard = async () => {
+    setMobileMenuOpen(false)
+    setExploreMenuOpen(false)
+    if (result) {
+      navigate('results')
+      return
+    }
+    if (student && student.onboarding_status !== 'onboarding_completed') {
+      navigate(stageForStudent(student))
+      return
+    }
+    if (activeProfileId) {
+      await launchSkillForgeFromProfile(activeProfileId, {})
+      return
+    }
+    navigate('intake')
+  }
+
+  const goNav = (targetView) => {
+    setMobileMenuOpen(false)
+    setExploreMenuOpen(false)
+    navigate(targetView)
+  }
+
+  const goLandingAnchor = (e, hash) => {
+    setMobileMenuOpen(false)
+    setExploreMenuOpen(false)
+    if (view !== 'landing') {
+      e.preventDefault()
+      navigate('landing')
+      setTimeout(() => {
+        const el = document.querySelector(hash)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 60)
+    }
+  }
+
   return (
     <>
       <nav className={`nav ${scrolled ? 'scrolled' : ''}`}>
         <div className="wrap nav-inner">
-          <button onClick={() => navigate('landing')} aria-label="SkillForge AI home" style={{ display: 'block' }}>
+          <button
+            className="nav-brand-btn"
+            onClick={() => goNav('landing')}
+            aria-label="SkillForge AI home"
+          >
             <Logo />
           </button>
+
           <div className="nav-links">
-            <a className="nav-link" href="#how" onClick={(e) => { if (view !== 'landing') { e.preventDefault(); navigate('landing') } }}>How it works</a>
-            <a className="nav-link" href="#features" onClick={(e) => { if (view !== 'landing') { e.preventDefault(); navigate('landing') } }}>Capabilities</a>
-            <a className="nav-link" href="#responsible" onClick={(e) => { if (view !== 'landing') { e.preventDefault(); navigate('landing') } }}>Responsible AI</a>
-            <button className="nav-link" type="button" onClick={() => navigate('developer')}>Developer Agent</button>
+            {(student || result) && (
+              <button
+                className={`nav-link nav-link-primary ${view === 'results' ? 'active' : ''}`}
+                type="button"
+                onClick={openDashboard}
+              >
+                Dashboard
+              </button>
+            )}
+            <a className="nav-link nav-secondary-link" href="#how" onClick={(e) => goLandingAnchor(e, '#how')}>How It Works</a>
+            <a className="nav-link nav-secondary-link" href="#features" onClick={(e) => goLandingAnchor(e, '#features')}>Capabilities</a>
+            <a className="nav-link nav-secondary-link" href="#responsible" onClick={(e) => goLandingAnchor(e, '#responsible')}>Responsible AI</a>
+            <button className={`nav-link ${view === 'developer' ? 'active' : ''}`} type="button" onClick={() => goNav('developer')}>Developer Agent</button>
+
+            <div className="nav-explore-wrap">
+              <button
+                type="button"
+                className="nav-link"
+                aria-expanded={exploreMenuOpen}
+                onClick={() => setExploreMenuOpen((o) => !o)}
+              >
+                More ▾
+              </button>
+              {exploreMenuOpen && (
+                <div className="nav-dropdown" role="menu">
+                  <a className="nav-dropdown-item" href="#how" onClick={(e) => goLandingAnchor(e, '#how')}>How It Works</a>
+                  <a className="nav-dropdown-item" href="#features" onClick={(e) => goLandingAnchor(e, '#features')}>Capabilities</a>
+                  <a className="nav-dropdown-item" href="#responsible" onClick={(e) => goLandingAnchor(e, '#responsible')}>Responsible AI</a>
+                </div>
+              )}
+            </div>
           </div>
+
           <div className="nav-actions">
             {student ? (
               <>
-                {student.onboarding_status !== 'onboarding_completed' ? (
-                  <button className="btn btn-primary btn-sm" onClick={() => navigate(stageForStudent(student))}>
+                {student.onboarding_status !== 'onboarding_completed' && (
+                  <button className="btn btn-primary btn-sm" onClick={() => goNav(stageForStudent(student))}>
                     <Icon name="spark" size={14} /> Resume Onboarding
                   </button>
-                ) : activeProfileId ? (
-                  <>
-                    <button className="btn btn-ghost btn-sm" onClick={() => navigate('onboarding_review')}>
-                      <Icon name="user" size={14} /> My Profile
-                    </button>
-                    <button className="btn btn-ghost btn-sm" onClick={() => navigate('resume_builder')}>
-                      <Icon name="sparkles" size={14} /> Resume Builder
-                    </button>
-                    <button className="btn btn-ghost btn-sm" onClick={() => navigate('skill_games')}>
-                      <Icon name="code" size={14} /> Skill Games
-                    </button>
-                  </>
-                ) : null}
-                <button className="btn btn-ghost btn-sm" onClick={handleLogout} title={`Signed in as ${student.email}`}>
-                  Sign out ({student.full_name.split(' ')[0]})
+                )}
+                <button
+                  className={`btn btn-sm ${view === 'onboarding_review' || view === 'onboarding_sources' ? 'btn-primary' : 'btn-ghost'}`}
+                  onClick={() => goNav(activeProfileId ? 'onboarding_review' : 'onboarding_sources')}
+                >
+                  <Icon name="user" size={14} /> My Profile
+                </button>
+                <button className={`btn btn-sm ${view === 'resume_builder' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => goNav('resume_builder')}>
+                  <Icon name="sparkles" size={14} /> Resume Builder
+                </button>
+                <button
+                  className={`btn btn-sm ${view.startsWith('skill_assessment') ? 'btn-primary' : 'btn-ghost'}`}
+                  onClick={() => goNav('skill_assessment')}
+                >
+                  <Icon name="shield" size={14} /> Skill Assessment
+                </button>
+                <button className={`btn btn-sm ${view === 'skill_games' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => goNav('skill_games')}>
+                  <Icon name="code" size={14} /> Skill Games
+                </button>
+                <button className={`btn btn-sm ${view === 'progress' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => goNav('progress')}>
+                  <span className="live-dot" /> Progress
+                </button>
+                {result && (
+                  <button className="btn btn-ghost btn-sm nav-hide-laptop" onClick={() => { setMobileMenuOpen(false); startOver() }}>
+                    <Icon name="refresh" size={15} /> New plan
+                  </button>
+                )}
+                <button className="btn btn-ghost btn-sm" onClick={() => { setMobileMenuOpen(false); handleLogout() }} title={`Signed in as ${student.email}`}>
+                  Sign Out ({student.full_name.split(' ')[0]})
                 </button>
               </>
             ) : (
               <>
-                <button className="btn btn-ghost btn-sm" onClick={() => { setAuthMode('login'); setShowAuth(true); navigate('login') }}>
+                {result && (
+                  <>
+                    <button className="btn btn-primary btn-sm" onClick={openDashboard}>
+                      <Icon name="chart" size={15} /> Dashboard
+                    </button>
+                    {progressId && (
+                      <button className="btn btn-ghost btn-sm" onClick={() => goNav('progress')}>
+                        <span className="live-dot" /> Progress
+                      </button>
+                    )}
+                    <button className="btn btn-ghost btn-sm" onClick={startOver}><Icon name="refresh" size={15} /> New plan</button>
+                  </>
+                )}
+                <button className="btn btn-ghost btn-sm" onClick={() => { setAuthMode('login'); setShowAuth(true); goNav('login') }}>
                   Sign in
                 </button>
-                <button className="btn btn-primary btn-sm" onClick={() => { setAuthMode('register'); setShowAuth(true); navigate('register') }}>
+                <button className="btn btn-primary btn-sm" onClick={() => { setAuthMode('register'); setShowAuth(true); goNav('register') }}>
                   <Icon name="spark" size={15} /> Create account
                 </button>
-              </>
-            )}
-            {result && (
-              <>
-                {progressId && (
-                  <button className="btn btn-ghost btn-sm" onClick={() => navigate('progress')}>
-                    <span className="live-dot" /> Progress
+                {!result && (
+                  <button className="btn btn-ghost btn-sm nav-hide-laptop" onClick={() => { setMobileMenuOpen(false); loadDemo() }}>
+                    <Icon name="play" size={14} /> See a sample
                   </button>
                 )}
-                <button className="btn btn-ghost btn-sm" onClick={startOver}><Icon name="refresh" size={15} /> New plan</button>
-                <button className="btn btn-primary btn-sm" onClick={() => navigate('results')}><Icon name="chart" size={15} /> My dashboard</button>
               </>
             )}
-            {!result && !student && (
-              <button className="btn btn-ghost btn-sm" onClick={loadDemo}><Icon name="play" size={14} /> See a sample</button>
-            )}
           </div>
+
+          <button
+            type="button"
+            className="nav-hamburger"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="sf-mobile-nav"
+            onClick={() => setMobileMenuOpen((o) => !o)}
+          >
+            <Icon name={mobileMenuOpen ? 'close' : 'layout'} size={20} />
+          </button>
         </div>
+
+        {mobileMenuOpen && (
+          <div id="sf-mobile-nav" className="nav-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+            <div className="wrap nav-mobile-list">
+              {(student || result) && (
+                <button type="button" className="btn btn-primary nav-mobile-item" onClick={openDashboard}>
+                  <Icon name="chart" size={16} /> Dashboard
+                </button>
+              )}
+              {student && student.onboarding_status !== 'onboarding_completed' && (
+                <button type="button" className="btn btn-primary nav-mobile-item" onClick={() => goNav(stageForStudent(student))}>
+                  <Icon name="spark" size={16} /> Resume Onboarding
+                </button>
+              )}
+              {student && (
+                <>
+                  <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => goNav(activeProfileId ? 'onboarding_review' : 'onboarding_sources')}>
+                    <Icon name="user" size={16} /> My Profile
+                  </button>
+                  <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => goNav('resume_builder')}>
+                    <Icon name="sparkles" size={16} /> Resume Builder
+                  </button>
+                  <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => goNav('skill_assessment_domains')}>
+                    <Icon name="shield" size={16} /> Skill Assessment — Domain Tests
+                  </button>
+                  <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => goNav('skill_assessment_agent')}>
+                    <Icon name="brain" size={16} /> Skill Assessment — AI Assessment Agent
+                  </button>
+                  <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => goNav('skill_games')}>
+                    <Icon name="code" size={16} /> Skill Games
+                  </button>
+                  <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => goNav('progress')}>
+                    <span className="live-dot" /> Progress
+                  </button>
+                </>
+              )}
+              {!student && (progressId || result) && (
+                <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => goNav('progress')}>
+                  <span className="live-dot" /> Progress
+                </button>
+              )}
+              <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => goNav('developer')}>
+                <Icon name="cpu" size={16} /> Developer Agent
+              </button>
+              <a className="btn btn-ghost nav-mobile-item" href="#how" onClick={(e) => goLandingAnchor(e, '#how')}>How It Works</a>
+              <a className="btn btn-ghost nav-mobile-item" href="#features" onClick={(e) => goLandingAnchor(e, '#features')}>Capabilities</a>
+              <a className="btn btn-ghost nav-mobile-item" href="#responsible" onClick={(e) => goLandingAnchor(e, '#responsible')}>Responsible AI</a>
+              {result && (
+                <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => { setMobileMenuOpen(false); startOver() }}>
+                  <Icon name="refresh" size={16} /> New Plan
+                </button>
+              )}
+              {student ? (
+                <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => { setMobileMenuOpen(false); handleLogout() }}>
+                  Sign Out ({student.full_name.split(' ')[0]})
+                </button>
+              ) : (
+                <>
+                  <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => { setAuthMode('login'); setShowAuth(true); goNav('login') }}>
+                    Sign in
+                  </button>
+                  <button type="button" className="btn btn-primary nav-mobile-item" onClick={() => { setAuthMode('register'); setShowAuth(true); goNav('register') }}>
+                    <Icon name="spark" size={16} /> Create account
+                  </button>
+                  {!result && (
+                    <button type="button" className="btn btn-ghost nav-mobile-item" onClick={() => { setMobileMenuOpen(false); loadDemo() }}>
+                      <Icon name="play" size={16} /> See a sample
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        )}
       </nav>
 
       {(view === 'landing' || view === 'login' || view === 'register') && (
@@ -527,6 +720,13 @@ export default function App() {
       )}
       {view === 'skill_games' && (
         <SkillGames
+          onBack={() => navigate(result ? 'results' : 'onboarding_review')}
+          onToast={(msg) => setToast(msg)}
+        />
+      )}
+      {(view === 'skill_assessment' || view === 'skill_assessment_domains' || view === 'skill_assessment_agent') && (
+        <SkillAssessment
+          initialTab={view === 'skill_assessment_agent' ? 'agent' : 'domains'}
           onBack={() => navigate(result ? 'results' : 'onboarding_review')}
           onToast={(msg) => setToast(msg)}
         />
