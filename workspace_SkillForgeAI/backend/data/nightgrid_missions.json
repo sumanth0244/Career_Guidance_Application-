@@ -1,0 +1,1108 @@
+{
+  "sectors": [
+    {
+      "id": "html-css",
+      "number": "01",
+      "name": "HTML & CSS",
+      "gameTitle": "Layout Forge",
+      "mechanic": "Live DOM semantics, Flexbox alignment, CSS Grid tracks, and Container Queries rendered directly inside a responsive viewport canvas.",
+      "summary": "Rebuild broken district consoles using semantic landmarks, predictable box models, and intrinsic responsive layouts.",
+      "standard": "W3C HTML Living Standard \u00b7 CSS Grid Level 2",
+      "imageKey": "layout"
+    },
+    {
+      "id": "react",
+      "number": "02",
+      "name": "React",
+      "gameTitle": "Component Circuit",
+      "mechanic": "Interactive component tree profiler where every hook edit alters live commit waves, effect cleanups, and reconciliation stability.",
+      "summary": "Eliminate key mismatches, stale hook closures, memory leaks, and runaway render loops across the city UI kernel.",
+      "standard": "React 19 Rules of Hooks \u00b7 Reconciliation Spec",
+      "imageKey": "circuit"
+    },
+    {
+      "id": "nextjs",
+      "number": "03",
+      "name": "Next.js",
+      "gameTitle": "Route Architect",
+      "mechanic": "App Router traffic visualizer simulating TTFB, hydration payload size, Server vs. Client boundaries, and cache revalidation.",
+      "summary": "Direct high-volume urban traffic through Server Components, Incremental Static Regeneration, and authenticated route middleware.",
+      "standard": "Next.js App Router \u00b7 HTTP Cache-Control RFC 9111",
+      "imageKey": "svg-route"
+    },
+    {
+      "id": "state-management",
+      "number": "04",
+      "name": "State Management",
+      "gameTitle": "Store Sync",
+      "mechanic": "Unidirectional data-flow graph exposing mutated references, normalized entity tables, and optimistic update rollbacks.",
+      "summary": "Stabilize shared transit state by restoring pure reducers, derived selectors, and race-condition-proof optimistic mutations.",
+      "standard": "Flux Architecture \u00b7 Structural Sharing Patterns",
+      "imageKey": "svg-state"
+    },
+    {
+      "id": "frontend-testing",
+      "number": "05",
+      "name": "Frontend Testing",
+      "gameTitle": "Spec Runner",
+      "mechanic": "Live assertion workbench converting brittle DOM selectors into resilient role queries, async awaits, and network interception mocks.",
+      "summary": "Lock down mission-critical checkout and auth flows with accessible user-centric assertions and deterministic API stubs.",
+      "standard": "Testing Library Principles \u00b7 Playwright Best Practices",
+      "imageKey": "svg-test"
+    },
+    {
+      "id": "web-accessibility",
+      "number": "06",
+      "name": "Web Accessibility",
+      "gameTitle": "Contrast & Focus Audit",
+      "mechanic": "Real WCAG relative luminance calculator paired with a live keyboard tab-order simulator and ARIA live-region announcer.",
+      "summary": "Audit nocturnal terminals to meet WCAG 2.2 AA contrast ratios, logical keyboard traversal, and assistive screen-reader labels.",
+      "standard": "WCAG 2.2 AA \u00b7 WAI-ARIA Authoring Practices 1.2",
+      "imageKey": "svg-a11y"
+    },
+    {
+      "id": "web-performance",
+      "number": "07",
+      "name": "Web Performance",
+      "gameTitle": "Core Web Vitals Tuner",
+      "mechanic": "Live browser waterfall and flamegraph estimating LCP, CLS, and INP against production Google Core Web Vitals thresholds.",
+      "summary": "Shave seconds off critical rendering paths by preloading LCP assets, reserving media dimensions, and breaking up long main-thread tasks.",
+      "standard": "Core Web Vitals \u00b7 Rail & Resource Hints Spec",
+      "imageKey": "vitals"
+    }
+  ],
+  "missions": [
+    {
+      "id": "html-css-1",
+      "sectorId": "html-css",
+      "sectorNumber": "01",
+      "sectorName": "HTML & CSS",
+      "gameTitle": "Layout Forge",
+      "difficulty": "Beginner",
+      "title": "Semantic Landmark Restoration",
+      "briefing": "A relay node interface was built entirely with generic <div> tags, breaking screen readers and browser navigation. Replace the outer wrappers with semantic HTML5 landmarks and one primary heading.",
+      "standardRef": "WHATWG HTML Living Standard \u00b7 Landmarks (header, nav, main, article)",
+      "xpReward": 100,
+      "language": "html",
+      "simMode": "html-css",
+      "simVariant": 1,
+      "starterCode": "<div class=\"top-bar\">\n  <div class=\"links\">\n    <a href=\"#grid\">Power Grid</a>\n    <a href=\"#nodes\">Transit Nodes</a>\n  </div>\n</div>\n\n<div class=\"content\">\n  <div class=\"title\">Sector 04 Dispatch</div>\n  <div class=\"card\">\n    <p>All coastal fiber relays operating within nominal thermal range.</p>\n  </div>\n</div>",
+      "solutionCode": "<header class=\"top-bar\">\n  <nav class=\"links\">\n    <a href=\"#grid\">Power Grid</a>\n    <a href=\"#nodes\">Transit Nodes</a>\n  </nav>\n</header>\n\n<main class=\"content\">\n  <h1 class=\"title\">Sector 04 Dispatch</h1>\n  <article class=\"card\">\n    <p>All coastal fiber relays operating within nominal thermal range.</p>\n  </article>\n</main>",
+      "checks": [
+        {
+          "id": "header",
+          "label": "Wrap top bar in a <header> element",
+          "pattern": "<header\\b[\\s\\S]*?</header>"
+        },
+        {
+          "id": "nav",
+          "label": "Wrap navigation links in a <nav> element",
+          "pattern": "<nav\\b[\\s\\S]*?</nav>"
+        },
+        {
+          "id": "main",
+          "label": "Place primary page content inside <main>",
+          "pattern": "<main\\b[\\s\\S]*?</main>"
+        },
+        {
+          "id": "h1",
+          "label": "Use a single <h1> heading for the dispatch title",
+          "pattern": "<h1\\b[\\s\\S]*?</h1>"
+        },
+        {
+          "id": "article",
+          "label": "Use <article> for the standalone dispatch card",
+          "pattern": "<article\\b[\\s\\S]*?</article>"
+        }
+      ],
+      "hints": [
+        "Screen readers navigate pages via landmark regions instead of visual divs.",
+        "Swap the four structural divs for <header>, <nav>, <main>, and <article>, and make the title an <h1>.",
+        "Ensure each opening tag has a matching closing tag: </header>, </nav>, </main>, </h1>, and </article>."
+      ],
+      "debrief": "Semantic landmarks expose an immediate document outline to assistive technologies, search crawlers, and reader modes with zero extra JavaScript."
+    },
+    {
+      "id": "html-css-2",
+      "sectorId": "html-css",
+      "sectorNumber": "01",
+      "sectorName": "HTML & CSS",
+      "gameTitle": "Layout Forge",
+      "difficulty": "Intermediate",
+      "title": "Flexbox & Grid Dock Alignment",
+      "briefing": "Three telemetry drones are drifting out of their docking bay. Turn .dock-bay into a CSS Grid with three equal fractional columns, consistent spacing, and align .bay-header controls cleanly across opposite edges.",
+      "standardRef": "W3C CSS Grid Layout Level 1 & Flexible Box Layout",
+      "xpReward": 150,
+      "language": "css",
+      "simMode": "html-css",
+      "simVariant": 2,
+      "starterCode": ".bay-header {\n  display: block;\n  padding: 16px;\n}\n\n.dock-bay {\n  display: block;\n  box-sizing: content-box;\n  padding: 16px;\n}",
+      "solutionCode": ".bay-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 16px;\n}\n\n.dock-bay {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n  box-sizing: border-box;\n  padding: 16px;\n}",
+      "checks": [
+        {
+          "id": "flex",
+          "label": "Set .bay-header to display: flex",
+          "pattern": "\\.bay-header\\s*\\{[^}]*display\\s*:\\s*flex"
+        },
+        {
+          "id": "between",
+          "label": "Spread header items with justify-content: space-between",
+          "pattern": "justify-content\\s*:\\s*space-between"
+        },
+        {
+          "id": "align",
+          "label": "Vertically center items with align-items: center",
+          "pattern": "align-items\\s*:\\s*center"
+        },
+        {
+          "id": "grid",
+          "label": "Set .dock-bay to display: grid",
+          "pattern": "\\.dock-bay\\s*\\{[^}]*display\\s*:\\s*grid"
+        },
+        {
+          "id": "cols",
+          "label": "Define 3 equal tracks (repeat(3, 1fr) or 1fr 1fr 1fr)",
+          "pattern": "grid-template-columns\\s*:\\s*repeat\\(\\s*3\\s*,\\s*(?:1fr|minmax\\([^)]+\\))\\s*\\)",
+          "altPattern": "grid-template-columns\\s*:\\s*1fr\\s+1fr\\s+1fr"
+        },
+        {
+          "id": "gap",
+          "label": "Add gap spacing inside .dock-bay",
+          "pattern": "\\.dock-bay\\s*\\{[^}]*gap\\s*:\\s*\\d+(?:px|rem)"
+        },
+        {
+          "id": "borderbox",
+          "label": "Switch box-sizing to border-box to prevent overflow",
+          "pattern": "box-sizing\\s*:\\s*border-box"
+        }
+      ],
+      "hints": [
+        "Use Flexbox for one-dimensional header bars and CSS Grid for two-dimensional multi-column bays.",
+        "In .dock-bay, replace content-box with border-box, add display: grid, grid-template-columns: repeat(3, 1fr), and gap: 16px.",
+        "In .bay-header, add display: flex; justify-content: space-between; align-items: center;."
+      ],
+      "debrief": "Combining Flexbox for single-axis bars with fractional CSS Grid tracks and border-box sizing removes brittle margin hacks and prevents horizontal overflow."
+    },
+    {
+      "id": "html-css-3",
+      "sectorId": "html-css",
+      "sectorNumber": "01",
+      "sectorName": "HTML & CSS",
+      "gameTitle": "Layout Forge",
+      "difficulty": "Advanced",
+      "title": "Intrinsic Grid & Container Queries",
+      "briefing": "District widget cards must adapt to their parent sidebar width\u2014not just the global browser viewport. Configure an intrinsic auto-fit grid and a CSS Container Query that switches card layout when the container reaches 420px.",
+      "standardRef": "CSS Containment Level 3 (@container) \u00b7 CSS Grid Intrinsic Sizing",
+      "xpReward": 220,
+      "language": "css",
+      "simMode": "html-css",
+      "simVariant": 3,
+      "starterCode": ".card-slot {\n  width: 100%;\n}\n\n.signal-grid {\n  display: grid;\n  grid-template-columns: 300px 300px 300px;\n  gap: 20px;\n}\n\n.signal-card {\n  display: grid;\n  grid-template-columns: 1fr;\n}\n\n/* Replace with a container query at min-width: 420px */",
+      "solutionCode": ".card-slot {\n  width: 100%;\n  container-type: inline-size;\n  container-name: card-slot;\n}\n\n.signal-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));\n  gap: 20px;\n}\n\n.signal-card {\n  display: grid;\n  grid-template-columns: 1fr;\n  aspect-ratio: 16 / 9;\n}\n\n@container (min-width: 420px) {\n  .signal-card {\n    grid-template-columns: 1fr 2fr;\n  }\n}",
+      "checks": [
+        {
+          "id": "ctype",
+          "label": "Declare container-type: inline-size on .card-slot",
+          "pattern": "container-type\\s*:\\s*inline-size"
+        },
+        {
+          "id": "autofit",
+          "label": "Use repeat(auto-fit, minmax(..., 1fr)) on .signal-grid",
+          "pattern": "grid-template-columns\\s*:\\s*repeat\\(\\s*auto-(?:fit|fill)\\s*,\\s*minmax\\([^;]+1fr\\s*\\)\\s*\\)"
+        },
+        {
+          "id": "cquery",
+          "label": "Define an @container rule at 420px width",
+          "pattern": "@container[^{]*420px[^{]*\\{[\\s\\S]*?\\.signal-card"
+        },
+        {
+          "id": "aspect",
+          "label": "Lock card geometry using aspect-ratio",
+          "pattern": "aspect-ratio\\s*:\\s*\\d+\\s*/\\s*\\d+"
+        }
+      ],
+      "hints": [
+        "A parent element cannot be queried with @container until it establishes inline-size containment.",
+        "Replace fixed 300px columns with repeat(auto-fit, minmax(min(260px, 100%), 1fr)) so columns never overflow narrow phones.",
+        "Add container-type: inline-size on .card-slot, aspect-ratio: 16 / 9 on .signal-card, and @container (min-width: 420px) { .signal-card { grid-template-columns: 1fr 2fr; } }."
+      ],
+      "debrief": "Container queries let reusable design-system components adapt to any slot width independently of the viewport, eliminating brittle media-query permutations."
+    },
+    {
+      "id": "react-1",
+      "sectorId": "react",
+      "sectorNumber": "02",
+      "sectorName": "React",
+      "gameTitle": "Component Circuit",
+      "difficulty": "Beginner",
+      "title": "Stable Keys & Functional Updates",
+      "briefing": "Rapidly acknowledging alerts drops increments because state updates read a stale count variable, and list rows scramble during re-sorting because they use array index keys. Patch both issues.",
+      "standardRef": "React Docs \u00b7 Queueing State Updates & Preserving State with Keys",
+      "xpReward": 100,
+      "language": "tsx",
+      "simMode": "react",
+      "simVariant": 1,
+      "starterCode": "function AlertDeck({ alerts }: { alerts: { id: string; label: string }[] }) {\n  const [ackCount, setAckCount] = useState(0);\n\n  function acknowledgeDouble() {\n    setAckCount(ackCount + 1);\n    setAckCount(ackCount + 1);\n  }\n\n  return (\n    <section>\n      <button onClick={acknowledgeDouble}>Acknowledge ({ackCount})</button>\n      <ul>\n        {alerts.map((alert, index) => (\n          <li key={index}>{alert.label}</li>\n        ))}\n      </ul>\n    </section>\n  );\n}",
+      "solutionCode": "function AlertDeck({ alerts }: { alerts: { id: string; label: string }[] }) {\n  const [ackCount, setAckCount] = useState(0);\n\n  function acknowledgeDouble() {\n    setAckCount((prev) => prev + 1);\n    setAckCount((prev) => prev + 1);\n  }\n\n  return (\n    <section>\n      <button type=\"button\" onClick={acknowledgeDouble}>Acknowledge ({ackCount})</button>\n      <ul>\n        {alerts.map((alert) => (\n          <li key={alert.id}>{alert.label}</li>\n        ))}\n      </ul>\n    </section>\n  );\n}",
+      "checks": [
+        {
+          "id": "fn-updater",
+          "label": "Use functional state updater (prev) => prev + 1",
+          "pattern": "setAckCount\\(\\s*\\(?\\w+\\)?\\s*=>\\s*\\w+\\s*\\+\\s*1\\s*\\)"
+        },
+        {
+          "id": "no-stale",
+          "label": "Remove direct setAckCount(ackCount + 1) calls",
+          "pattern": "setAckCount\\(\\s*ackCount\\s*\\+\\s*1\\s*\\)",
+          "mustNotMatch": true
+        },
+        {
+          "id": "stable-key",
+          "label": "Bind list item key to alert.id",
+          "pattern": "key=\\{\\s*alert\\.id\\s*\\}"
+        },
+        {
+          "id": "no-index-key",
+          "label": "Remove index as React key",
+          "pattern": "key=\\{\\s*index\\s*\\}",
+          "mustNotMatch": true
+        }
+      ],
+      "hints": [
+        "Calling setAckCount(ackCount + 1) twice inside one event handler reads the same snapshot value both times.",
+        "Pass an updater callback: setAckCount((prev) => prev + 1).",
+        "Replace key={index} with key={alert.id} so React reconciles items by identity instead of position."
+      ],
+      "debrief": "Functional updaters enqueue deterministic transitions inside React batching, while stable entity IDs preserve DOM focus and local child state when lists reorder."
+    },
+    {
+      "id": "react-2",
+      "sectorId": "react",
+      "sectorNumber": "02",
+      "sectorName": "React",
+      "gameTitle": "Component Circuit",
+      "difficulty": "Intermediate",
+      "title": "Effect Cleanup & Race Prevention",
+      "briefing": "Every time an operator switches districts, an orphaned polling interval keeps firing and outdated fetch responses overwrite newer district data. Add AbortController cancellation, interval cleanup, and complete dependencies.",
+      "standardRef": "React Docs \u00b7 Synchronizing with Effects & Cleanup Functions",
+      "xpReward": 160,
+      "language": "tsx",
+      "simMode": "react",
+      "simVariant": 2,
+      "starterCode": "function DistrictFeed({ districtId }: { districtId: string }) {\n  const [data, setData] = useState<string>('Idle');\n\n  useEffect(() => {\n    const timer = setInterval(() => {\n      fetch(`/api/districts/${districtId}`)\n        .then((res) => res.text())\n        .then((text) => setData(text));\n    }, 3000);\n  }, []);\n\n  return <output>{data}</output>;\n}",
+      "solutionCode": "function DistrictFeed({ districtId }: { districtId: string }) {\n  const [data, setData] = useState<string>('Idle');\n\n  useEffect(() => {\n    const controller = new AbortController();\n\n    const timer = setInterval(() => {\n      fetch(`/api/districts/${districtId}`, { signal: controller.signal })\n        .then((res) => res.text())\n        .then((text) => setData(text))\n        .catch((err) => {\n          if (err.name !== 'AbortError') console.error(err);\n        });\n    }, 3000);\n\n    return () => {\n      clearInterval(timer);\n      controller.abort();\n    };\n  }, [districtId]);\n\n  return <output>{data}</output>;\n}",
+      "checks": [
+        {
+          "id": "abort-ctrl",
+          "label": "Create an AbortController inside useEffect",
+          "pattern": "new\\s+AbortController\\s*\\(\\s*\\)"
+        },
+        {
+          "id": "signal",
+          "label": "Pass { signal: controller.signal } to fetch",
+          "pattern": "signal\\s*:\\s*\\w+\\.signal"
+        },
+        {
+          "id": "cleanup",
+          "label": "Return a cleanup function calling clearInterval(timer)",
+          "pattern": "return\\s*\\(\\s*\\)\\s*=>[\\s\\S]*?clearInterval\\(\\s*timer\\s*\\)"
+        },
+        {
+          "id": "abort-call",
+          "label": "Call controller.abort() during cleanup",
+          "pattern": "\\.abort\\s*\\(\\s*\\)"
+        },
+        {
+          "id": "deps",
+          "label": "Include districtId in the dependency array",
+          "pattern": "\\[\\s*districtId\\s*\\]"
+        }
+      ],
+      "hints": [
+        "An empty [] dependency array traps the initial districtId forever and never tears down intervals on switch.",
+        "Instantiate const controller = new AbortController(), pass signal: controller.signal to fetch, and update deps to [districtId].",
+        "Return () => { clearInterval(timer); controller.abort(); } before closing useEffect."
+      ],
+      "debrief": "In Strict Mode and concurrent transitions, every subscription and in-flight request must tear down cleanly to prevent memory leaks and out-of-order UI corruption."
+    },
+    {
+      "id": "react-3",
+      "sectorId": "react",
+      "sectorNumber": "02",
+      "sectorName": "React",
+      "gameTitle": "Component Circuit",
+      "difficulty": "Advanced",
+      "title": "Render Loop & Memoization Rescue",
+      "briefing": "The sensor dashboard freezes because it computes a derived list inside useEffect (causing double renders) and recreates callbacks passed to a heavy memoized child table on every keystroke. Derive directly with useMemo and stabilize handlers with useCallback.",
+      "standardRef": "React Docs \u00b7 You Might Not Need an Effect & Performance Hooks",
+      "xpReward": 220,
+      "language": "tsx",
+      "simMode": "react",
+      "simVariant": 3,
+      "starterCode": "function SensorBoard({ rows, query }: { rows: Sensor[]; query: string }) {\n  const [filtered, setFiltered] = useState<Sensor[]>([]);\n  const [selectedId, setSelectedId] = useState<string | null>(null);\n\n  useEffect(() => {\n    setFiltered(rows.filter((r) => r.name.includes(query)));\n  }, [rows, query]);\n\n  const handleSelect = (id: string) => {\n    setSelectedId(id);\n  };\n\n  return <MemoSensorTable rows={filtered} selectedId={selectedId} onSelect={handleSelect} />;\n}",
+      "solutionCode": "function SensorBoard({ rows, query }: { rows: Sensor[]; query: string }) {\n  const [selectedId, setSelectedId] = useState<string | null>(null);\n\n  const filtered = useMemo(\n    () => rows.filter((r) => r.name.includes(query)),\n    [rows, query]\n  );\n\n  const handleSelect = useCallback((id: string) => {\n    setSelectedId(id);\n  }, []);\n\n  return <MemoSensorTable rows={filtered} selectedId={selectedId} onSelect={handleSelect} />;\n}",
+      "checks": [
+        {
+          "id": "no-effect",
+          "label": "Eliminate redundant useEffect syncing derived state",
+          "pattern": "useEffect\\s*\\(",
+          "mustNotMatch": true
+        },
+        {
+          "id": "no-filtered-state",
+          "label": "Remove unnecessary setFiltered state variable",
+          "pattern": "setFiltered",
+          "mustNotMatch": true
+        },
+        {
+          "id": "use-memo",
+          "label": "Compute filtered rows with useMemo(..., [rows, query])",
+          "pattern": "useMemo\\s*\\([\\s\\S]*?\\[\\s*rows\\s*,\\s*query\\s*\\]"
+        },
+        {
+          "id": "use-cb",
+          "label": "Stabilize handleSelect with useCallback",
+          "pattern": "useCallback\\s*\\([\\s\\S]*?\\[\\s*\\]"
+        }
+      ],
+      "hints": [
+        "Mirroring props into useState via useEffect triggers an extra stale commit on every parent update.",
+        "Delete the filtered useState + useEffect and declare const filtered = useMemo(() => rows.filter(...), [rows, query]).",
+        "Wrap handleSelect in useCallback((id: string) => { setSelectedId(id); }, []) so MemoSensorTable skips redundant renders."
+      ],
+      "debrief": "Deriving values during render cuts commit count in half, removes out-of-sync intermediate frames, and keeps memoized subtrees calm under rapid input."
+    },
+    {
+      "id": "nextjs-1",
+      "sectorId": "nextjs",
+      "sectorNumber": "03",
+      "sectorName": "Next.js",
+      "gameTitle": "Route Architect",
+      "difficulty": "Beginner",
+      "title": "Server vs. Client Boundary",
+      "briefing": "A whole sector page was marked \"use client\", forcing database logic and a large formatter into the browser bundle. Convert the page into an async Server Component that loads data directly and isolates only interactive toggles.",
+      "standardRef": "Next.js App Router \u00b7 Server and Client Composition Patterns",
+      "xpReward": 100,
+      "language": "tsx",
+      "simMode": "nextjs",
+      "simVariant": 1,
+      "starterCode": "'use client';\nimport { useEffect, useState } from 'react';\nimport { PowerToggle } from './PowerToggle';\n\nexport default function SectorPage() {\n  const [nodes, setNodes] = useState([]);\n\n  useEffect(() => {\n    fetch('/api/nodes').then((r) => r.json()).then(setNodes);\n  }, []);\n\n  return (\n    <main>\n      <h1>Active Relays</h1>\n      <PowerToggle initialNodes={nodes} />\n    </main>\n  );\n}",
+      "solutionCode": "import { db } from '@/lib/db';\nimport { PowerToggle } from './PowerToggle';\n\nexport default async function SectorPage() {\n  const nodes = await db.nodes.findMany();\n\n  return (\n    <main>\n      <h1>Active Relays</h1>\n      <PowerToggle initialNodes={nodes} />\n    </main>\n  );\n}",
+      "checks": [
+        {
+          "id": "no-client",
+          "label": "Remove 'use client' from the route page file",
+          "pattern": "['\"]use client['\"]",
+          "mustNotMatch": true
+        },
+        {
+          "id": "async-page",
+          "label": "Export an async Server Component function",
+          "pattern": "export\\s+default\\s+async\\s+function\\s+SectorPage"
+        },
+        {
+          "id": "await-data",
+          "label": "Await data fetching on the server instead of useEffect",
+          "pattern": "await\\s+"
+        },
+        {
+          "id": "no-effect",
+          "label": "Remove client-side useEffect waterfall",
+          "pattern": "useEffect",
+          "mustNotMatch": true
+        },
+        {
+          "id": "leaf-client",
+          "label": "Keep interactive <PowerToggle> leaf component",
+          "pattern": "<PowerToggle\\b"
+        }
+      ],
+      "hints": [
+        "Keep \"use client\" pushed down to the smallest interactive leaf components (like PowerToggle).",
+        "Remove the \"use client\" directive and useEffect/useState hooks from SectorPage.",
+        "Mark SectorPage as export default async function SectorPage() and await the server query directly."
+      ],
+      "debrief": "Pushing Client boundaries to interactive leaves eliminates client-side fetch waterfalls, protects server secrets, and shrinks hydrated JavaScript payloads."
+    },
+    {
+      "id": "nextjs-2",
+      "sectorId": "nextjs",
+      "sectorNumber": "03",
+      "sectorName": "Next.js",
+      "gameTitle": "Route Architect",
+      "difficulty": "Intermediate",
+      "title": "ISR Caching & Revalidation Tags",
+      "briefing": "Live transit prices are slamming the upstream API on every visitor request because cache: \"no-store\" bypasses the edge cache. Switch to tagged Incremental Static Regeneration (60s) and add a Server Action calling revalidateTag.",
+      "standardRef": "Next.js Caching & Revalidating \u00b7 RFC 9111 Cache Semantics",
+      "xpReward": 160,
+      "language": "ts",
+      "simMode": "nextjs",
+      "simVariant": 2,
+      "starterCode": "export async function getTransitFares() {\n  const res = await fetch('https://grid.internal/fares', {\n    cache: 'no-store',\n  });\n  return res.json();\n}\n\nexport async function publishFareUpdate() {\n  // Revalidate cached fare data on demand\n}",
+      "solutionCode": "import { revalidateTag } from 'next/cache';\n\nexport async function getTransitFares() {\n  const res = await fetch('https://grid.internal/fares', {\n    next: { revalidate: 60, tags: ['fares'] },\n  });\n  if (!res.ok) throw new Error('Failed to load fares');\n  return res.json();\n}\n\nexport async function publishFareUpdate() {\n  'use server';\n  revalidateTag('fares');\n}",
+      "checks": [
+        {
+          "id": "no-nostore",
+          "label": "Remove cache: 'no-store' from the shared fare query",
+          "pattern": "no-store",
+          "mustNotMatch": true
+        },
+        {
+          "id": "revalidate",
+          "label": "Set next: { revalidate: 60 } on fetch",
+          "pattern": "next\\s*:\\s*\\{[^}]*revalidate\\s*:\\s*60"
+        },
+        {
+          "id": "tags",
+          "label": "Attach cache tag tags: ['fares']",
+          "pattern": "tags\\s*:\\s*\\[\\s*['\"]fares['\"]\\s*\\]"
+        },
+        {
+          "id": "server-action",
+          "label": "Mark publishFareUpdate with 'use server'",
+          "pattern": "['\"]use server['\"]"
+        },
+        {
+          "id": "rev-tag",
+          "label": "Call revalidateTag('fares') on mutation",
+          "pattern": "revalidateTag\\(\\s*['\"]fares['\"]\\s*\\)"
+        }
+      ],
+      "hints": [
+        "Incremental Static Regeneration serves instant cached responses while refreshing periodically in the background.",
+        "Replace cache: 'no-store' with next: { revalidate: 60, tags: ['fares'] }.",
+        "Import revalidateTag from 'next/cache', add 'use server' inside publishFareUpdate, and call revalidateTag('fares')."
+      ],
+      "debrief": "Combining time-based revalidation with on-demand cache tags achieves sub-50ms edge TTFB without serving stale prices after an admin mutation."
+    },
+    {
+      "id": "nextjs-3",
+      "sectorId": "nextjs",
+      "sectorNumber": "03",
+      "sectorName": "Next.js",
+      "gameTitle": "Route Architect",
+      "difficulty": "Advanced",
+      "title": "Dynamic Streaming & Edge Guard",
+      "briefing": "A slow analytics query blocks the entire admin shell from rendering, and unauthenticated visitors briefly trigger private route payloads. Guard /admin inside middleware.ts and isolate the slow panel with Suspense.",
+      "standardRef": "Next.js Streaming SSR \u00b7 Edge Middleware Security Pattern",
+      "xpReward": 220,
+      "language": "tsx",
+      "simMode": "nextjs",
+      "simVariant": 3,
+      "starterCode": "import { NextRequest, NextResponse } from 'next/server';\n\nexport function middleware(req: NextRequest) {\n  return NextResponse.next();\n}\n\nexport function AdminView() {\n  return (\n    <section>\n      <HeaderShell />\n      <SlowTelemetryStream />\n    </section>\n  );\n}",
+      "solutionCode": "import { Suspense } from 'react';\nimport { NextRequest, NextResponse } from 'next/server';\n\nexport function middleware(req: NextRequest) {\n  const session = req.cookies.get('session_token');\n  if (!session) {\n    return NextResponse.redirect(new URL('/login', req.url));\n  }\n  return NextResponse.next();\n}\n\nexport const config = {\n  matcher: ['/admin/:path*'],\n};\n\nexport function AdminView() {\n  return (\n    <section>\n      <HeaderShell />\n      <Suspense fallback={<p>Loading telemetry...</p>}>\n        <SlowTelemetryStream />\n      </Suspense>\n    </section>\n  );\n}",
+      "checks": [
+        {
+          "id": "cookie",
+          "label": "Inspect session cookie inside middleware",
+          "pattern": "req\\.cookies\\.get\\("
+        },
+        {
+          "id": "redirect",
+          "label": "Redirect missing sessions using NextResponse.redirect",
+          "pattern": "NextResponse\\.redirect\\("
+        },
+        {
+          "id": "matcher",
+          "label": "Scope middleware with export const config = { matcher: ... }",
+          "pattern": "matcher\\s*:\\s*\\[[^\\]]*\\/admin"
+        },
+        {
+          "id": "suspense",
+          "label": "Wrap <SlowTelemetryStream /> in <Suspense fallback={...}>",
+          "pattern": "<Suspense\\s+fallback=\\{[^}]+\\}>[\\s\\S]*?<SlowTelemetryStream\\s*/>[\\s\\S]*?</Suspense>"
+        }
+      ],
+      "hints": [
+        "Always scope middleware with a matcher so static assets and public marketing routes do not incur auth overhead.",
+        "Check req.cookies.get(\"session_token\") and return NextResponse.redirect(new URL(\"/login\", req.url)) when absent.",
+        "Wrap <SlowTelemetryStream /> inside <Suspense fallback={<p>Loading...</p>}> so <HeaderShell /> streams immediately."
+      ],
+      "debrief": "Streaming with Suspense sends the interactive shell immediately while slow data resolves in parallel; remember to always re-verify auth inside the data layer too."
+    },
+    {
+      "id": "state-1",
+      "sectorId": "state-management",
+      "sectorNumber": "04",
+      "sectorName": "State Management",
+      "gameTitle": "Store Sync",
+      "difficulty": "Beginner",
+      "title": "Pure Immutable Reducer Patch",
+      "briefing": "The cargo manifest UI fails to re-render when an item is toggled because the reducer mutates state.items in place using .push() and direct property assignment. Rewrite both actions immutably.",
+      "standardRef": "Redux / Flux Core Principle \u00b7 Pure Reducers & Reference Equality",
+      "xpReward": 100,
+      "language": "ts",
+      "simMode": "state-management",
+      "simVariant": 1,
+      "starterCode": "function manifestReducer(state: ManifestState, action: Action): ManifestState {\n  switch (action.type) {\n    case 'ADD_ITEM':\n      state.items.push(action.payload);\n      return state;\n    case 'TOGGLE_LOCK': {\n      const target = state.items.find((i) => i.id === action.id);\n      if (target) target.locked = !target.locked;\n      return state;\n    }\n    default:\n      return state;\n  }\n}",
+      "solutionCode": "function manifestReducer(state: ManifestState, action: Action): ManifestState {\n  switch (action.type) {\n    case 'ADD_ITEM':\n      return {\n        ...state,\n        items: [...state.items, action.payload],\n      };\n    case 'TOGGLE_LOCK':\n      return {\n        ...state,\n        items: state.items.map((item) =>\n          item.id === action.id ? { ...item, locked: !item.locked } : item\n        ),\n      };\n    default:\n      return state;\n  }\n}",
+      "checks": [
+        {
+          "id": "no-push",
+          "label": "Remove mutating state.items.push()",
+          "pattern": "\\.push\\s*\\(",
+          "mustNotMatch": true
+        },
+        {
+          "id": "spread-add",
+          "label": "Return new array with [...state.items, action.payload]",
+          "pattern": "\\[\\s*\\.\\.\\.state\\.items\\s*,\\s*action\\.payload\\s*\\]"
+        },
+        {
+          "id": "map-toggle",
+          "label": "Use state.items.map() for TOGGLE_LOCK",
+          "pattern": "state\\.items\\.map\\("
+        },
+        {
+          "id": "spread-item",
+          "label": "Clone updated item with { ...item, locked: !item.locked }",
+          "pattern": "\\{\\s*\\.\\.\\.\\w+\\s*,\\s*locked\\s*:\\s*!\\w+\\.locked\\s*\\}"
+        }
+      ],
+      "hints": [
+        "React and Redux detect state changes via Object.is() shallow reference comparison.",
+        "Return { ...state, items: [...state.items, action.payload] } inside ADD_ITEM.",
+        "In TOGGLE_LOCK, use .map() and spread the matching item into a fresh object instead of assigning target.locked."
+      ],
+      "debrief": "Structural sharing guarantees predictable change detection, enables time-travel debugging, and avoids subtle cross-component aliasing bugs."
+    },
+    {
+      "id": "state-2",
+      "sectorId": "state-management",
+      "sectorNumber": "04",
+      "sectorName": "State Management",
+      "gameTitle": "Store Sync",
+      "difficulty": "Intermediate",
+      "title": "Normalized Entity Store",
+      "briefing": "Updating one drone label requires O(n) scanning across deeply nested sector arrays and leaves duplicate copies out of sync. Normalize drones into an entities Record keyed by id plus an ordered ids array.",
+      "standardRef": "Redux Style Guide \u00b7 Normalizing State Shape (O(1) Lookup)",
+      "xpReward": 160,
+      "language": "ts",
+      "simMode": "state-management",
+      "simVariant": 2,
+      "starterCode": "interface DroneStore {\n  drones: Drone[];\n}\n\nfunction normalizeDrones(list: Drone[]) {\n  return { drones: list };\n}\n\nfunction selectDroneById(state: NormalizedState, id: string) {\n  return state.list.find((d) => d.id === id);\n}",
+      "solutionCode": "interface NormalizedState {\n  byId: Record<string, Drone>;\n  allIds: string[];\n}\n\nfunction normalizeDrones(list: Drone[]): NormalizedState {\n  const byId: Record<string, Drone> = {};\n  const allIds: string[] = [];\n\n  for (const drone of list) {\n    byId[drone.id] = drone;\n    allIds.push(drone.id);\n  }\n\n  return { byId, allIds };\n}\n\nfunction selectDroneById(state: NormalizedState, id: string) {\n  return state.byId[id];\n}",
+      "checks": [
+        {
+          "id": "record",
+          "label": "Type lookup map using Record<string, Drone>",
+          "pattern": "Record<\\s*string\\s*,\\s*Drone\\s*>"
+        },
+        {
+          "id": "ids",
+          "label": "Store ordered IDs array (string[])",
+          "pattern": "(?:allIds|ids)\\s*:\\s*string\\[\\]"
+        },
+        {
+          "id": "assign",
+          "label": "Index each entity by drone.id",
+          "pattern": "\\[\\s*\\w+\\.id\\s*\\]\\s*=\\s*\\w+"
+        },
+        {
+          "id": "o1-select",
+          "label": "Return O(1) dictionary lookup in selectDroneById",
+          "pattern": "return\\s+state\\.(?:byId|entities)\\[\\s*id\\s*\\]"
+        },
+        {
+          "id": "no-find",
+          "label": "Remove O(n) .find() scan from selector",
+          "pattern": "\\.find\\s*\\(",
+          "mustNotMatch": true
+        }
+      ],
+      "hints": [
+        "Treat client cache state like a tiny relational database: each entity lives in one place keyed by its ID.",
+        "Define byId: Record<string, Drone> and allIds: string[] in NormalizedState.",
+        "Index byId[drone.id] = drone inside normalizeDrones, then return state.byId[id] inside selectDroneById."
+      ],
+      "debrief": "Normalized stores guarantee a single source of truth, drop entity updates to O(1), and prevent sibling lists from showing conflicting versions of the same record."
+    },
+    {
+      "id": "state-3",
+      "sectorId": "state-management",
+      "sectorNumber": "04",
+      "sectorName": "State Management",
+      "gameTitle": "Store Sync",
+      "difficulty": "Advanced",
+      "title": "Optimistic Update with Rollback",
+      "briefing": "Operators expect instant feedback when disarming a sensor, even on flaky sub-level links. Snapshot previous state before applying the optimistic update, then restore that snapshot if the server request rejects.",
+      "standardRef": "TanStack Query / Async State Pattern \u00b7 Optimistic Rollback",
+      "xpReward": 220,
+      "language": "ts",
+      "simMode": "state-management",
+      "simVariant": 3,
+      "starterCode": "async function toggleSensorOptimistic(\n  id: string,\n  getState: () => Record<string, boolean>,\n  setState: (next: Record<string, boolean>) => void,\n  patchApi: (id: string, active: boolean) => Promise<void>\n) {\n  const current = getState();\n  await patchApi(id, !current[id]);\n  setState({ ...current, [id]: !current[id] });\n}",
+      "solutionCode": "async function toggleSensorOptimistic(\n  id: string,\n  getState: () => Record<string, boolean>,\n  setState: (next: Record<string, boolean>) => void,\n  patchApi: (id: string, active: boolean) => Promise<void>\n) {\n  const previous = getState();\n  const nextActive = !previous[id];\n  setState({ ...previous, [id]: nextActive });\n\n  try {\n    await patchApi(id, nextActive);\n  } catch (error) {\n    setState(previous);\n    throw error;\n  }\n}",
+      "checks": [
+        {
+          "id": "snapshot",
+          "label": "Capture previous state snapshot before mutation",
+          "pattern": "const\\s+(?:previous|prev|snapshot)\\s*=\\s*getState\\(\\)"
+        },
+        {
+          "id": "optimistic-first",
+          "label": "Call setState before awaiting patchApi",
+          "pattern": "setState\\([\\s\\S]*?await\\s+patchApi\\("
+        },
+        {
+          "id": "try-catch",
+          "label": "Guard await patchApi inside try / catch",
+          "pattern": "try\\s*\\{[\\s\\S]*?await\\s+patchApi\\([\\s\\S]*?\\}\\s*catch"
+        },
+        {
+          "id": "rollback",
+          "label": "Restore snapshot via setState(previous) in catch",
+          "pattern": "catch[\\s\\S]*?setState\\(\\s*(?:previous|prev|snapshot)\\s*\\)"
+        }
+      ],
+      "hints": [
+        "In the starter code, setState runs after await patchApi, so the user feels the full network round-trip delay.",
+        "Save const previous = getState(), immediately apply setState({ ...previous, [id]: !previous[id] }), then await patchApi inside try { ... }.",
+        "Inside catch (error), call setState(previous) to roll back cleanly and rethrow so the UI can announce the failure."
+      ],
+      "debrief": "Optimistic updates coupled with deterministic snapshot rollback make interfaces feel instantaneous while preserving data truthfulness on network failures."
+    },
+    {
+      "id": "testing-1",
+      "sectorId": "frontend-testing",
+      "sectorNumber": "05",
+      "sectorName": "Frontend Testing",
+      "gameTitle": "Spec Runner",
+      "difficulty": "Beginner",
+      "title": "Accessible Role Queries",
+      "briefing": "Every CSS refactor breaks the login test suite because it relies on brittle class selectors and raw fireEvent calls. Upgrade the test to use Testing Library accessible queries (getByLabelText, getByRole) and userEvent.",
+      "standardRef": "Testing Library Guiding Principles \u00b7 Query Priority",
+      "xpReward": 100,
+      "language": "tsx",
+      "simMode": "frontend-testing",
+      "simVariant": 1,
+      "starterCode": "test('submits operator email', async () => {\n  const { container } = render(<AccessForm />);\n  const input = container.querySelector('.inp-email-v2')!;\n  const btn = container.querySelector('#submit_btn_9')!;\n\n  fireEvent.change(input, { target: { value: 'aria@nightgrid.io' } });\n  fireEvent.click(btn);\n\n  expect(container.innerHTML).toContain('Access granted');\n});",
+      "solutionCode": "test('submits operator email', async () => {\n  const user = userEvent.setup();\n  render(<AccessForm />);\n\n  const input = screen.getByLabelText(/email/i);\n  const btn = screen.getByRole('button', { name: /submit/i });\n\n  await user.type(input, 'aria@nightgrid.io');\n  await user.click(btn);\n\n  expect(screen.getByText(/access granted/i)).toBeInTheDocument();\n});",
+      "checks": [
+        {
+          "id": "no-qs",
+          "label": "Remove brittle container.querySelector calls",
+          "pattern": "querySelector",
+          "mustNotMatch": true
+        },
+        {
+          "id": "user-setup",
+          "label": "Initialize userEvent.setup()",
+          "pattern": "userEvent\\.setup\\(\\)"
+        },
+        {
+          "id": "label-query",
+          "label": "Query input with screen.getByLabelText",
+          "pattern": "screen\\.getByLabelText\\("
+        },
+        {
+          "id": "role-query",
+          "label": "Query submit button with screen.getByRole",
+          "pattern": "screen\\.getByRole\\("
+        },
+        {
+          "id": "in-doc",
+          "label": "Assert visible message with .toBeInTheDocument()",
+          "pattern": "toBeInTheDocument\\(\\)"
+        }
+      ],
+      "hints": [
+        "The more your tests resemble how real users interact with your app, the more confidence they deliver.",
+        "Swap querySelector for screen.getByLabelText(/email/i) and screen.getByRole(\"button\", { name: /submit/i }).",
+        "Use const user = userEvent.setup(), await user.type(...), await user.click(...), and expect(screen.getByText(/access granted/i)).toBeInTheDocument()."
+      ],
+      "debrief": "Role and label queries simultaneously verify accessibility contracts and decouple your test suite from CSS class renames."
+    },
+    {
+      "id": "testing-2",
+      "sectorId": "frontend-testing",
+      "sectorNumber": "05",
+      "sectorName": "Frontend Testing",
+      "gameTitle": "Spec Runner",
+      "difficulty": "Intermediate",
+      "title": "Flaky Async Race Stabilization",
+      "briefing": "CI fails randomly because the test uses an arbitrary 500ms sleep and synchronous getByText for data arriving asynchronously. Replace the fixed timeout with an awaited findBy query and an explicit mock response.",
+      "standardRef": "Testing Library Async Utilities \u00b7 Deterministic CI Testing",
+      "xpReward": 160,
+      "language": "tsx",
+      "simMode": "frontend-testing",
+      "simVariant": 2,
+      "starterCode": "test('loads grid voltage reading', async () => {\n  render(<VoltagePanel />);\n  await new Promise((r) => setTimeout(r, 500));\n  expect(screen.getByText('480V')).toBeInTheDocument();\n});",
+      "solutionCode": "test('loads grid voltage reading', async () => {\n  vi.spyOn(globalThis, 'fetch').mockResolvedValue(\n    new Response(JSON.stringify({ voltage: '480V' }), { status: 200 })\n  );\n\n  render(<VoltagePanel />);\n\n  const reading = await screen.findByText('480V');\n  expect(reading).toBeInTheDocument();\n});",
+      "checks": [
+        {
+          "id": "no-timeout",
+          "label": "Eliminate arbitrary setTimeout sleep",
+          "pattern": "setTimeout",
+          "mustNotMatch": true
+        },
+        {
+          "id": "mock-fetch",
+          "label": "Stub fetch response deterministically",
+          "pattern": "mockResolvedValue(?:Once)?\\(|vi\\.fn\\(|server\\.use\\("
+        },
+        {
+          "id": "find-by",
+          "label": "Await screen.findByText / findByRole",
+          "pattern": "await\\s+screen\\.findBy(?:Text|Role)\\("
+        },
+        {
+          "id": "assert",
+          "label": "Assert resolved element is in the document",
+          "pattern": "toBeInTheDocument\\(\\)"
+        }
+      ],
+      "hints": [
+        "Arbitrary setTimeout waits waste CI minutes when fast and flake when CI runners are under load.",
+        "Stub fetch using vi.spyOn(globalThis, \"fetch\").mockResolvedValue(...) or server.use(...).",
+        "Use const reading = await screen.findByText(\"480V\") to poll until the DOM updates."
+      ],
+      "debrief": "Replacing fixed sleeps with retried findBy queries and deterministic network stubs eliminates flaky CI failures and speeds up local test runs."
+    },
+    {
+      "id": "testing-3",
+      "sectorId": "frontend-testing",
+      "sectorNumber": "05",
+      "sectorName": "Frontend Testing",
+      "gameTitle": "Spec Runner",
+      "difficulty": "Advanced",
+      "title": "Playwright Resilient E2E & Network Mock",
+      "briefing": "The end-to-end checkout spec calls a live payment server and waits with waitForTimeout. Intercept the POST route with page.route, assert an auto-retrying web-first locator expectation, and cover error state feedback.",
+      "standardRef": "Playwright Web-First Assertions \u00b7 Network Interception",
+      "xpReward": 220,
+      "language": "ts",
+      "simMode": "frontend-testing",
+      "simVariant": 3,
+      "starterCode": "test('handles payment gateway failure', async ({ page }) => {\n  await page.goto('/checkout');\n  await page.click('.pay-btn');\n  await page.waitForTimeout(2000);\n  const text = await page.textContent('.err');\n  expect(text).toBe('Payment declined');\n});",
+      "solutionCode": "test('handles payment gateway failure', async ({ page }) => {\n  await page.route('**/api/pay', (route) =>\n    route.fulfill({ status: 402, json: { error: 'Payment declined' } })\n  );\n\n  await page.goto('/checkout');\n  await page.getByRole('button', { name: /pay/i }).click();\n\n  await expect(page.getByRole('alert')).toHaveText('Payment declined');\n});",
+      "checks": [
+        {
+          "id": "route",
+          "label": "Intercept payment API via page.route()",
+          "pattern": "page\\.route\\("
+        },
+        {
+          "id": "fulfill",
+          "label": "Fulfill error response with route.fulfill({ status: 4xx/5xx })",
+          "pattern": "route\\.fulfill\\([^)]*status\\s*:\\s*[45]\\d\\d"
+        },
+        {
+          "id": "no-wait",
+          "label": "Remove page.waitForTimeout()",
+          "pattern": "waitForTimeout",
+          "mustNotMatch": true
+        },
+        {
+          "id": "locator-role",
+          "label": "Click button using page.getByRole()",
+          "pattern": "page\\.getByRole\\("
+        },
+        {
+          "id": "web-first",
+          "label": "Use auto-retrying await expect(locator).toHaveText / toBeVisible",
+          "pattern": "await\\s+expect\\([\\s\\S]*?\\)\\.(?:toHaveText|toContainText|toBeVisible)\\("
+        }
+      ],
+      "hints": [
+        "Never rely on live external payment endpoints or fixed waitForTimeout delays in E2E suites.",
+        "Register await page.route(\"**/api/pay\", (route) => route.fulfill({ status: 402, ... })) before navigating.",
+        "Use page.getByRole(\"button\", ...) and await expect(page.getByRole(\"alert\")).toHaveText(\"Payment declined\")."
+      ],
+      "debrief": "Network interception lets E2E tests deterministically exercise rare 402/500 failure paths while web-first assertions retry automatically against layout shifts."
+    },
+    {
+      "id": "a11y-1",
+      "sectorId": "web-accessibility",
+      "sectorNumber": "06",
+      "sectorName": "Web Accessibility",
+      "gameTitle": "Contrast & Focus Audit",
+      "difficulty": "Beginner",
+      "title": "WCAG AA Contrast & Form Labels",
+      "briefing": "Night-shift operators cannot read low-contrast status text (#3a4252 on #10141d = 1.9:1), and the access code input has only a placeholder instead of a bound label. Fix the hex color to pass 4.5:1 AA contrast and link an explicit <label>.",
+      "standardRef": "WCAG 2.2 SC 1.4.3 Contrast (Minimum 4.5:1) & SC 3.3.2 Labels",
+      "xpReward": 100,
+      "language": "tsx",
+      "simMode": "web-accessibility",
+      "simVariant": 1,
+      "starterCode": "export function GateInput() {\n  return (\n    <div style={{ background: '#10141d', color: '#3a4252' }}>\n      <p>Enter your 6-digit relay key</p>\n      <input type=\"text\" placeholder=\"Relay key\" />\n      <div onClick={submitKey}>Unlock Gate</div>\n    </div>\n  );\n}",
+      "solutionCode": "export function GateInput() {\n  return (\n    <div style={{ background: '#10141d', color: '#e6edf7' }}>\n      <label htmlFor=\"relay-key\">Enter your 6-digit relay key</label>\n      <input id=\"relay-key\" type=\"text\" placeholder=\"Relay key\" />\n      <button type=\"button\" onClick={submitKey}>Unlock Gate</button>\n    </div>\n  );\n}",
+      "checks": [
+        {
+          "id": "contrast",
+          "label": "Raise foreground hex text color away from low-contrast #3a4252",
+          "pattern": "#3a4252",
+          "mustNotMatch": true
+        },
+        {
+          "id": "light-ink",
+          "label": "Use a high-contrast light hex color (e.g. #e6edf7, #f1f5f9, #ffffff)",
+          "pattern": "color\\s*:\\s*['\"]#(?:[c-fC-F][0-9a-fA-F]{5}|fff|FFF)['\"]"
+        },
+        {
+          "id": "label-for",
+          "label": "Associate <label htmlFor=\"...\"> with input",
+          "pattern": "<label\\s+htmlFor=[\"']([^\"']+)[\"']"
+        },
+        {
+          "id": "input-id",
+          "label": "Add matching id attribute on <input>",
+          "pattern": "<input[^>]+id=[\"'][^\"']+[\"']"
+        },
+        {
+          "id": "native-btn",
+          "label": "Replace clickable <div> with native <button>",
+          "pattern": "<button\\b[^>]*onClick=\\{submitKey\\}[^>]*>"
+        }
+      ],
+      "hints": [
+        "Placeholders disappear the moment a user starts typing and do not replace accessible labels.",
+        "Change color: \"#3a4252\" to a crisp high-contrast ink like \"#e6edf7\" (exceeds 14:1 contrast on #10141d).",
+        "Add <label htmlFor=\"relay-key\">, set id=\"relay-key\" on <input>, and convert the clickable <div> to <button type=\"button\">."
+      ],
+      "debrief": "Native <button> elements automatically deliver keyboard Enter/Space activation, focusability, and screen-reader role announcements without custom keydown hacks."
+    },
+    {
+      "id": "a11y-2",
+      "sectorId": "web-accessibility",
+      "sectorNumber": "06",
+      "sectorName": "Web Accessibility",
+      "gameTitle": "Contrast & Focus Audit",
+      "difficulty": "Intermediate",
+      "title": "Keyboard Focus Order & Live Alerts",
+      "briefing": "Positive tabIndex values scramble keyboard traversal across the dispatch form, focus outlines were wiped out, and screen readers never announce incoming toast errors. Restore natural DOM tab order and wire aria-live.",
+      "standardRef": "WCAG 2.2 SC 2.4.3 Focus Order \u00b7 SC 2.4.7 Focus Visible \u00b7 SC 4.1.3 Status Messages",
+      "xpReward": 160,
+      "language": "tsx",
+      "simMode": "web-accessibility",
+      "simVariant": 2,
+      "starterCode": "export function DispatchBar({ status }: { status: string }) {\n  return (\n    <div>\n      <button tabIndex={3} className=\"outline-none\">Send</button>\n      <input tabIndex={1} className=\"outline-none\" aria-label=\"Target sector\" />\n      <button tabIndex={2} className=\"outline-none\">Cancel</button>\n      <div className=\"toast\">{status}</div>\n    </div>\n  );\n}",
+      "solutionCode": "export function DispatchBar({ status }: { status: string }) {\n  return (\n    <div>\n      <input className=\"focus-visible:outline-2\" aria-label=\"Target sector\" />\n      <button type=\"button\" className=\"focus-visible:outline-2\">Cancel</button>\n      <button type=\"button\" className=\"focus-visible:outline-2\">Send</button>\n      <div role=\"status\" aria-live=\"polite\" className=\"toast\">{status}</div>\n    </div>\n  );\n}",
+      "checks": [
+        {
+          "id": "no-pos-tab",
+          "label": "Remove positive tabIndex values (1, 2, 3)",
+          "pattern": "tabIndex=\\{\\s*[1-9]\\d*\\s*\\}",
+          "mustNotMatch": true
+        },
+        {
+          "id": "no-outline-none",
+          "label": "Stop stripping outlines without focus-visible replacement",
+          "pattern": "className=\"outline-none\"",
+          "mustNotMatch": true
+        },
+        {
+          "id": "focus-visible",
+          "label": "Provide visible focus-visible styling",
+          "pattern": "focus-visible:"
+        },
+        {
+          "id": "aria-live",
+          "label": "Announce dynamic status via aria-live=\"polite\" or \"assertive\"",
+          "pattern": "aria-live=[\"'](?:polite|assertive)[\"']"
+        },
+        {
+          "id": "role-status",
+          "label": "Add role=\"status\" or role=\"alert\" on the toast container",
+          "pattern": "role=[\"'](?:status|alert)[\"']"
+        }
+      ],
+      "hints": [
+        "Positive tabIndex values hijack global page traversal and always fall out of sync with visual reading order.",
+        "Delete tabIndex={1|2|3}, put DOM elements in natural order, and replace outline-none with focus-visible:outline-2.",
+        "Add role=\"status\" aria-live=\"polite\" to the toast div so screen readers speak updates automatically."
+      ],
+      "debrief": "Following natural DOM order eliminates cognitive disorientation for keyboard users, while ARIA live regions announce asynchronous updates without stealing focus."
+    },
+    {
+      "id": "a11y-3",
+      "sectorId": "web-accessibility",
+      "sectorNumber": "06",
+      "sectorName": "Web Accessibility",
+      "gameTitle": "Contrast & Focus Audit",
+      "difficulty": "Advanced",
+      "title": "Accessible Dialog Contract",
+      "briefing": "The confirmation modal traps neither semantics nor Escape-key dismissal, and the icon-only close button reads aloud as \"button\". Upgrade it to meet the WAI-ARIA modal dialog specification.",
+      "standardRef": "WAI-ARIA Authoring Practices 1.2 \u00b7 Dialog (Modal) Pattern",
+      "xpReward": 220,
+      "language": "tsx",
+      "simMode": "web-accessibility",
+      "simVariant": 3,
+      "starterCode": "export function PurgeDialog({ onClose }: { onClose: () => void }) {\n  return (\n    <div className=\"modal-card\">\n      <h2>Purge cache buffer?</h2>\n      <button onClick={onClose}>X</button>\n      <p>Cached route entries will rebuild on the next request.</p>\n    </div>\n  );\n}",
+      "solutionCode": "export function PurgeDialog({ onClose }: { onClose: () => void }) {\n  return (\n    <div\n      role=\"dialog\"\n      aria-modal=\"true\"\n      aria-labelledby=\"purge-title\"\n      aria-describedby=\"purge-desc\"\n      onKeyDown={(e) => {\n        if (e.key === 'Escape') onClose();\n      }}\n      className=\"modal-card\"\n    >\n      <h2 id=\"purge-title\">Purge cache buffer?</h2>\n      <button type=\"button\" aria-label=\"Close dialog\" onClick={onClose}>\n        X\n      </button>\n      <p id=\"purge-desc\">Cached route entries will rebuild on the next request.</p>\n    </div>\n  );\n}",
+      "checks": [
+        {
+          "id": "role-dialog",
+          "label": "Add role=\"dialog\" and aria-modal=\"true\"",
+          "pattern": "role=[\"']dialog[\"'][\\s\\S]*?aria-modal=[\"']true[\"']",
+          "altPattern": "aria-modal=[\"']true[\"'][\\s\\S]*?role=[\"']dialog[\"']"
+        },
+        {
+          "id": "labelledby",
+          "label": "Reference heading via aria-labelledby",
+          "pattern": "aria-labelledby=[\"'][^\"']+[\"']"
+        },
+        {
+          "id": "describedby",
+          "label": "Reference body copy via aria-describedby",
+          "pattern": "aria-describedby=[\"'][^\"']+[\"']"
+        },
+        {
+          "id": "close-label",
+          "label": "Label icon-only close button with aria-label",
+          "pattern": "<button[^>]+aria-label=[\"'][^\"']+[\"']"
+        },
+        {
+          "id": "escape-key",
+          "label": "Dismiss dialog when Escape key is pressed",
+          "pattern": "['\"]Escape['\"]"
+        }
+      ],
+      "hints": [
+        "A modal dialog needs explicit role, modal isolation, accessible name, description, and Escape handling.",
+        "Add role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"purge-title\" aria-describedby=\"purge-desc\" and matching id attributes.",
+        "Add aria-label=\"Close dialog\" to the close button and an onKeyDown checking e.key === \"Escape\"."
+      ],
+      "debrief": "Pairing native <dialog> or complete ARIA modal attributes with Escape-key dismissal and focus return makes overlays effortless for assistive devices."
+    },
+    {
+      "id": "perf-1",
+      "sectorId": "web-performance",
+      "sectorNumber": "07",
+      "sectorName": "Web Performance",
+      "gameTitle": "Core Web Vitals Tuner",
+      "difficulty": "Beginner",
+      "title": "LCP & CLS Asset Hardening",
+      "briefing": "The hero skyline image paints at 4.1s (Poor LCP) because it is lazy-loaded behind a render-blocking script, and causes a 0.31 layout shift (Poor CLS) because it lacks explicit dimensions. Optimize the critical document tags.",
+      "standardRef": "Core Web Vitals \u00b7 LCP \u2264 2.5s \u00b7 CLS \u2264 0.1",
+      "xpReward": 100,
+      "language": "html",
+      "simMode": "web-performance",
+      "simVariant": 1,
+      "starterCode": "<head>\n  <script src=\"/analytics.js\"></script>\n</head>\n<body>\n  <img\n    src=\"/hero-skyline.webp\"\n    loading=\"lazy\"\n    alt=\"District skyline at dusk\"\n  />\n</body>",
+      "solutionCode": "<head>\n  <link rel=\"preload\" as=\"image\" href=\"/hero-skyline.webp\" />\n  <script src=\"/analytics.js\" defer></script>\n</head>\n<body>\n  <img\n    src=\"/hero-skyline.webp\"\n    width=\"1600\"\n    height=\"900\"\n    fetchpriority=\"high\"\n    alt=\"District skyline at dusk\"\n  />\n</body>",
+      "checks": [
+        {
+          "id": "defer",
+          "label": "Make analytics script non-blocking with defer or async",
+          "pattern": "<script[^>]+(?:defer|async)[^>]*>"
+        },
+        {
+          "id": "no-lazy",
+          "label": "Never lazy-load the above-the-fold LCP hero image",
+          "pattern": "loading=[\"']lazy[\"']",
+          "mustNotMatch": true
+        },
+        {
+          "id": "priority",
+          "label": "Hint priority with fetchpriority=\"high\" or rel=\"preload\"",
+          "pattern": "fetchpriority=[\"']high[\"']",
+          "altPattern": "rel=[\"']preload[\"']"
+        },
+        {
+          "id": "width",
+          "label": "Reserve intrinsic width attribute on <img>",
+          "pattern": "<img[^>]+width=[\"']\\d+[\"']"
+        },
+        {
+          "id": "height",
+          "label": "Reserve intrinsic height attribute on <img>",
+          "pattern": "<img[^>]+height=[\"']\\d+[\"']"
+        }
+      ],
+      "hints": [
+        "Lazy-loading the hero image delays discovery until layout finishes, hurting Largest Contentful Paint.",
+        "Add defer to <script>, remove loading=\"lazy\", and add width=\"1600\" height=\"900\" to prevent Cumulative Layout Shift.",
+        "Add fetchpriority=\"high\" on the <img> (and optionally <link rel=\"preload\" as=\"image\" href=\"/hero-skyline.webp\" />)."
+      ],
+      "debrief": "Explicit image dimensions let the browser reserve the exact aspect ratio before bytes arrive, while deferring non-critical scripts unblocks first paint."
+    },
+    {
+      "id": "perf-2",
+      "sectorId": "web-performance",
+      "sectorNumber": "07",
+      "sectorName": "Web Performance",
+      "gameTitle": "Core Web Vitals Tuner",
+      "difficulty": "Intermediate",
+      "title": "Code Splitting & Route Lazy Loading",
+      "briefing": "Every visitor downloads a 480 KB 3D map library on initial load even though only 8% open the Inspector tab. Dynamically lazy-load HeavyMapInspector with React.lazy and wrap it in a Suspense fallback.",
+      "standardRef": "Bundle Budgets \u00b7 Dynamic import() & Code Splitting",
+      "xpReward": 160,
+      "language": "tsx",
+      "simMode": "web-performance",
+      "simVariant": 2,
+      "starterCode": "import { useState } from 'react';\nimport HeavyMapInspector from './HeavyMapInspector';\n\nexport function CommandDeck() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <section>\n      <button onClick={() => setOpen(true)}>Open Map</button>\n      {open && <HeavyMapInspector />}\n    </section>\n  );\n}",
+      "solutionCode": "import { lazy, Suspense, useState } from 'react';\n\nconst HeavyMapInspector = lazy(() => import('./HeavyMapInspector'));\n\nexport function CommandDeck() {\n  const [open, setOpen] = useState(false);\n\n  return (\n    <section>\n      <button type=\"button\" onClick={() => setOpen(true)}>Open Map</button>\n      {open && (\n        <Suspense fallback={<p>Loading map module...</p>}>\n          <HeavyMapInspector />\n        </Suspense>\n      )}\n    </section>\n  );\n}",
+      "checks": [
+        {
+          "id": "no-static",
+          "label": "Remove eager static import of HeavyMapInspector",
+          "pattern": "^import\\s+HeavyMapInspector\\s+from\\s+['\"]\\./HeavyMapInspector['\"]",
+          "flags": "m",
+          "mustNotMatch": true
+        },
+        {
+          "id": "lazy",
+          "label": "Load module with lazy(() => import(...))",
+          "pattern": "lazy\\(\\s*\\(\\s*\\)\\s*=>\\s*import\\([^)]*HeavyMapInspector[^)]*\\)\\s*\\)"
+        },
+        {
+          "id": "suspense",
+          "label": "Wrap conditional component in <Suspense fallback={...}>",
+          "pattern": "<Suspense\\s+fallback=\\{[^}]+\\}>[\\s\\S]*?<HeavyMapInspector\\s*/>[\\s\\S]*?</Suspense>"
+        }
+      ],
+      "hints": [
+        "Static top-level imports force the bundler to include the module inside the initial entry chunk.",
+        "Replace the static import with const HeavyMapInspector = lazy(() => import(\"./HeavyMapInspector\"));.",
+        "Import lazy and Suspense from \"react\", then wrap <HeavyMapInspector /> inside <Suspense fallback={...}>."
+      ],
+      "debrief": "Deferring rarely visited heavy bundles cuts main-thread parse/compile time on first load, improving both Time to Interactive and mobile battery drain."
+    },
+    {
+      "id": "perf-3",
+      "sectorId": "web-performance",
+      "sectorNumber": "07",
+      "sectorName": "Web Performance",
+      "gameTitle": "Core Web Vitals Tuner",
+      "difficulty": "Advanced",
+      "title": "INP & Non-Blocking Search Transitions",
+      "briefing": "Typing into the 25,000-node directory stalls the main thread for 390ms per keystroke (Poor INP). Mark the expensive list update non-urgent using startTransition and animate panel reveals strictly with transform/opacity.",
+      "standardRef": "Core Web Vitals \u00b7 INP \u2264 200ms \u00b7 Compositor-Only Motion",
+      "xpReward": 220,
+      "language": "tsx",
+      "simMode": "web-performance",
+      "simVariant": 3,
+      "starterCode": "export function DirectorySearch({ allNodes }: { allNodes: string[] }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState(allNodes);\n\n  function onInput(value: string) {\n    setQuery(value);\n    setResults(allNodes.filter((n) => n.toLowerCase().includes(value.toLowerCase())));\n  }\n\n  return (\n    <div style={{ transition: 'top 300ms, height 300ms' }}>\n      <input value={query} onChange={(e) => onInput(e.target.value)} />\n      <p>{results.length} matches</p>\n    </div>\n  );\n}",
+      "solutionCode": "export function DirectorySearch({ allNodes }: { allNodes: string[] }) {\n  const [query, setQuery] = useState('');\n  const [results, setResults] = useState(allNodes);\n  const [isPending, startTransition] = useTransition();\n\n  function onInput(value: string) {\n    setQuery(value);\n    startTransition(() => {\n      setResults(allNodes.filter((n) => n.toLowerCase().includes(value.toLowerCase())));\n    });\n  }\n\n  return (\n    <div style={{ transition: 'transform 180ms, opacity 180ms' }}>\n      <input value={query} onChange={(e) => onInput(e.target.value)} />\n      <p>{isPending ? 'Filtering...' : `${results.length} matches`}</p>\n    </div>\n  );\n}",
+      "checks": [
+        {
+          "id": "transition-hook",
+          "label": "Use useTransition() or import startTransition",
+          "pattern": "useTransition\\s*\\(\\s*\\)|startTransition\\s*\\("
+        },
+        {
+          "id": "wrap-filter",
+          "label": "Wrap expensive setResults inside startTransition(() => ...)",
+          "pattern": "startTransition\\(\\s*\\(\\s*\\)\\s*=>[\\s\\S]*?setResults\\("
+        },
+        {
+          "id": "no-layout-anim",
+          "label": "Stop animating layout geometry (top / height)",
+          "pattern": "transition\\s*:\\s*['\"][^'\"]*(?:top|height|left|width)[^'\"]*['\"]",
+          "mustNotMatch": true
+        },
+        {
+          "id": "compositor",
+          "label": "Animate compositor-only transform / opacity properties",
+          "pattern": "transform|opacity"
+        }
+      ],
+      "hints": [
+        "Interaction to Next Paint (INP) measures how fast the browser paints visual feedback after a keystroke or click.",
+        "Keep setQuery(value) urgent so the input never lags, and wrap setResults(...) inside startTransition(() => { ... }).",
+        "Replace transition: \"top 300ms, height 300ms\" with compositor-only \"transform 180ms, opacity 180ms\"."
+      ],
+      "debrief": "Splitting urgent input updates from interruptible transitions keeps typing under 50ms INP, while transform/opacity animations run directly on the GPU compositor."
+    }
+  ]
+}

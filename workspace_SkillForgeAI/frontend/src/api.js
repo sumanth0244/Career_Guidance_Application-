@@ -215,6 +215,37 @@ export const enhanceResumeProjects = (versionId) =>
 export const analyzeResumeVersion = (versionId) =>
   req(`/api/resumes/versions/${versionId}/analyze`, { method: 'POST' })
 
+/* ---- Nightgrid Skill Games ---- */
+export const getSkillGamesCatalog = () => req('/api/games/catalog')
+
+export const getSkillGamesRecommendations = () => req('/api/games/recommendations')
+
+export const getSkillGamesMastery = () => req('/api/games/mastery-summary')
+
+export const saveGameMissionCode = (missionId, code, hintUsed = false) =>
+  req(`/api/games/missions/${missionId}/save-code`, {
+    method: 'POST',
+    body: JSON.stringify({ code, hint_used: hintUsed }),
+  })
+
+export const submitGameMission = (missionId, code, usedHint = false) =>
+  req(`/api/games/missions/${missionId}/submit`, {
+    method: 'POST',
+    body: JSON.stringify({ code, used_hint: usedHint }),
+  })
+
+export const submitGameDrill = (skillId, difficulty, selectedIndex, usedHint = false) =>
+  req(`/api/games/drills/${skillId}/${difficulty}/submit`, {
+    method: 'POST',
+    body: JSON.stringify({ selected_index: selectedIndex, used_hint: usedHint }),
+  })
+
+export const migrateLocalNightgridProgress = (payload) =>
+  req('/api/games/migrate-local', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+
 export async function downloadResumeFile(versionId, format = 'pdf', fallbackName = 'resume') {
   const token = getAuthToken()
   const headers = token ? { Authorization: `Bearer ${token}` } : {}

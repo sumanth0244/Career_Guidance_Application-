@@ -23,6 +23,7 @@ import OnboardingSources from './views/OnboardingSources.jsx'
 import OnboardingQuestions from './views/OnboardingQuestions.jsx'
 import ProfileReview from './views/ProfileReview.jsx'
 import ResumeBuilder from './views/ResumeBuilder.jsx'
+import SkillGames from './views/SkillGames.jsx'
 import AuthModal from './views/AuthModal.jsx'
 
 const EMPTY = {
@@ -56,6 +57,7 @@ const PATH_TO_VIEW = {
   '/onboarding/review': 'onboarding_review',
   '/dashboard': 'results',
   '/resumes': 'resume_builder',
+  '/games': 'skill_games',
   '/progress': 'progress',
   '/developer': 'developer',
 }
@@ -72,6 +74,7 @@ const VIEW_TO_PATH = {
   onboarding_review: '/onboarding/review',
   results: '/dashboard',
   resume_builder: '/resumes',
+  skill_games: '/games',
   progress: '/progress',
   developer: '/developer',
 }
@@ -434,6 +437,9 @@ export default function App() {
                     <button className="btn btn-ghost btn-sm" onClick={() => navigate('resume_builder')}>
                       <Icon name="sparkles" size={14} /> Resume Builder
                     </button>
+                    <button className="btn btn-ghost btn-sm" onClick={() => navigate('skill_games')}>
+                      <Icon name="code" size={14} /> Skill Games
+                    </button>
                   </>
                 ) : null}
                 <button className="btn btn-ghost btn-sm" onClick={handleLogout} title={`Signed in as ${student.email}`}>
@@ -515,6 +521,12 @@ export default function App() {
       )}
       {view === 'resume_builder' && (
         <ResumeBuilder
+          onBack={() => navigate(result ? 'results' : 'onboarding_review')}
+          onToast={(msg) => setToast(msg)}
+        />
+      )}
+      {view === 'skill_games' && (
+        <SkillGames
           onBack={() => navigate(result ? 'results' : 'onboarding_review')}
           onToast={(msg) => setToast(msg)}
         />

@@ -5,6 +5,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy.orm import Session
 
 from models.profile import StudentProfile, ProfileSource, ProfileField, SourceType
+from models.games import SkillGameProgress
 from app.knowledge import SKILLS, resolve_skill
 from app.engine import resolve_role
 
@@ -99,6 +100,40 @@ def student_profile_to_skillforge_input(
                 "level": "beginner",
                 "evidence": "self-reported",
             })
+
+    # Incorporate verified Intermediate/Advanced Nightgrid assessments (never Beginner-only)
+    if profile.student_id:
+        game_rows = db.query(SkillGameProgress).filter(
+            SkillGameProgress.student_id == profile.student_id,
+            SkillGameProgress.completed.is_(True),
+            SkillGameProgress.difficulty.in_(["Intermediate", "Advanced"]),
+        ).all()
+        rank = {"beginner": 1, "intermediate": 2, "advanced": 3}
+        by_sid = {m["id"]: m for m in mapped_skills if m.get("id")}
+        for gr in game_rows:
+            # Map skill_id (e.g. 'frontend-react', 'programming-python') to SkillForge skill ID
+            candidates = [
+                gr.skill_id,
+                gr.skill_id.split("-", 1)[-1] if "-" in gr.skill_id else gr.skill_id,
+                gr.skill_id.replace("frontend-", "").replace("programming-", "").replace("backend-", "").replace("ai-ml-", "").replace("cloud-devops-", "").replace("data-science-", ""),
+            ]
+            sf_sid = next((resolve_skill(c) for c in candidates if resolve_skill(c)), None)
+            if not sf_sid:
+                continue
+            target_lvl = "advanced" if gr.difficulty == "Advanced" else "intermediate"
+            if sf_sid in by_sid:
+                if rank.get(by_sid[sf_sid]["level"], 1) < rank[target_lvl]:
+                    by_sid[sf_sid]["level"] = target_lvl
+                    by_sid[sf_sid]["evidence"] = "nightgrid-assessment"
+            else:
+                entry = {
+                    "id": sf_sid,
+                    "name": SKILLS[sf_sid]["name"],
+                    "level": target_lvl,
+                    "evidence": "nightgrid-assessment",
+                }
+                mapped_skills.append(entry)
+                by_sid[sf_sid] = entry
 
     # Determine target role from overrides or career_preferences.preferred_roles
     target_role = overrides.get("role") or ""

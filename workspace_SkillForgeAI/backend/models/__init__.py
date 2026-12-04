@@ -3,6 +3,7 @@ from models.student import Student
 from models.profile import StudentProfile, ProfileSource, ProfileField
 from models.conversation import ConversationSession, ConversationMessage
 from models.resume import ResumeVersion
+from models.games import SkillGameProgress, StudentGameStats
 
 __all__ = [
     "Student",
@@ -12,4 +13,6 @@ __all__ = [
     "ConversationSession",
     "ConversationMessage",
     "ResumeVersion",
+    "SkillGameProgress",
+    "StudentGameStats",
 ]

@@ -4,6 +4,7 @@ from api.profile import router as profile_router
 from api.conversation import router as conversation_router
 from api.agent_status import router as agent_status_router
 from api.resume import router as resume_router
+from api.games import router as games_router
 
 __all__ = [
     "auth_router",
@@ -11,4 +12,5 @@ __all__ = [
     "conversation_router",
     "agent_status_router",
     "resume_router",
+    "games_router",
 ]
