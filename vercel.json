@@ -5,7 +5,7 @@
     },
     "backend": {
       "root": "workspace_SkillForgeAI/backend",
-      "entrypoint": "app/main.py:app"
+      "entrypoint": "app/main.py"
     }
   },
   "rewrites": [
