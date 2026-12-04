@@ -22,6 +22,20 @@ class Settings(BaseSettings):
         else "sqlite:///./student_intelligence.db"
     )
 
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def resolve_neon_postgres_url(cls, v: str) -> str:
+        if (not v or str(v).startswith("sqlite")) and os.environ.get("VERCEL"):
+            for env_key in (
+                "DATABASE_URL_DATABASE_URL",
+                "DATABASE_URL_POSTGRES_URL",
+                "POSTGRES_URL",
+            ):
+                candidate = os.environ.get(env_key, "").strip()
+                if candidate.startswith(("postgres://", "postgresql://")):
+                    return candidate
+        return v
+
     # API Keys
     GEMINI_API_KEY: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None

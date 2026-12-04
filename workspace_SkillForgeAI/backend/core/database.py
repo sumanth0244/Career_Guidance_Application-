@@ -24,8 +24,10 @@ elif database_url.startswith("postgresql://"):
 engine_kwargs = {"echo": settings.DEBUG}
 if is_sqlite:
     engine_kwargs["connect_args"] = {"check_same_thread": False}
-elif settings.ENVIRONMENT == "test":
-    engine_kwargs["poolclass"] = NullPool
+else:
+    engine_kwargs["pool_pre_ping"] = True
+    if settings.ENVIRONMENT == "test":
+        engine_kwargs["poolclass"] = NullPool
 
 # Create engine
 engine = create_engine(database_url, **engine_kwargs)
